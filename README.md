@@ -140,7 +140,7 @@ Then render it in each engine's layout:
 
 ## Requirements
 
-- **Rails 5+** (tested with Rails 8.1)
+- **Rails 8+**
 - **`annotate_rendered_view_with_filenames = true`** for partial/template detection
 - **[react-grab](https://github.com/nicholasgriffintn/react-grab)** loaded before rails-grab (included in script tag examples above)
 
