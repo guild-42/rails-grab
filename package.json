@@ -1,0 +1,65 @@
+{
+  "name": "rails-grab",
+  "version": "0.1.0",
+  "description": "Detect Stimulus controllers, Turbo Frames, ERB partials, and ViewComponents for AI coding agents. A react-grab plugin for Rails 8.",
+  "keywords": [
+    "rails",
+    "stimulus",
+    "turbo",
+    "hotwire",
+    "react-grab",
+    "agent",
+    "context",
+    "ai",
+    "claude",
+    "cursor"
+  ],
+  "license": "MIT",
+  "author": "sangyeolyi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sangyeolyi/rails-grab.git"
+  },
+  "homepage": "https://github.com/sangyeolyi/rails-grab#readme",
+  "bugs": {
+    "url": "https://github.com/sangyeolyi/rails-grab/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "dist/index.global.js",
+  "module": "dist/index.js",
+  "browser": "dist/index.global.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && NODE_ENV=production tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": {
+    "react-grab": ">=0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "react-grab": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "react-grab": "^0.1.20",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.0"
+  }
+}
