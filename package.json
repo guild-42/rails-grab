@@ -18,11 +18,11 @@
   "author": "sangyeolyi",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sangyeolyi/rails-grab.git"
+    "url": "git+https://github.com/guild-42/rails-grab.git"
   },
-  "homepage": "https://github.com/sangyeolyi/rails-grab#readme",
+  "homepage": "https://github.com/guild-42/rails-grab#readme",
   "bugs": {
-    "url": "https://github.com/sangyeolyi/rails-grab/issues"
+    "url": "https://github.com/guild-42/rails-grab/issues"
   },
   "files": [
     "dist"

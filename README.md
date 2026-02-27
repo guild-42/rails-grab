@@ -1,30 +1,59 @@
 # rails-grab
 
-[react-grab](https://github.com/aidenybai/react-grab) plugin for **Rails 8**. Select any UI element and get Stimulus controllers, Turbo Frames, ERB partials, and ViewComponents — ready to paste into AI coding agents.
+A [react-grab](https://github.com/nicholasgriffintn/react-grab) plugin for **Rails 8**.
 
-https://github.com/user-attachments/assets/placeholder
+Select any UI element in your browser and get Stimulus controllers, Turbo Frames, ERB partials, and ViewComponents — ready to paste into AI coding agents like Claude Code, Cursor, or Copilot.
 
-## Install
+Built on top of [react-grab](https://github.com/nicholasgriffintn/react-grab)'s plugin system. react-grab handles the browser overlay and element selection. rails-grab extends it with Rails-specific detection.
 
-Add two script tags to your layout. That's it.
+## Quick Setup
 
-```erb
-<%# app/views/layouts/application.html.erb %>
+Open your Rails project in your terminal and give this prompt to your AI coding agent:
 
-<% if Rails.env.development? %>
-  <script src="https://unpkg.com/react-grab" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/rails-grab"></script>
-<% end %>
+```
+Enable react-grab for this Rails app:
+
+1. In config/environments/development.rb, make sure
+   config.action_view.annotate_rendered_view_with_filenames = true
+
+2. Find all layout files (app/views/layouts/ and engines/*/app/views/layouts/)
+   and add these script tags inside <head>, before </head>:
+
+   <% if Rails.env.development? %>
+     <script src="https://unpkg.com/react-grab" crossorigin="anonymous"></script>
+     <script src="https://cdn.jsdelivr.net/gh/guild-42/rails-grab@main/dist/index.global.js"></script>
+   <% end %>
 ```
 
-Enable view annotations (shows which partial rendered each element):
+That's it. Restart your server, press **Option** (Mac) or **Alt** (Windows/Linux) to activate.
+
+## Manual Setup
+
+### 1. Enable view annotations
+
+This lets rails-grab detect which partial or template rendered each element.
 
 ```ruby
 # config/environments/development.rb
 config.action_view.annotate_rendered_view_with_filenames = true
 ```
 
-Restart your server. Press **Option** (Mac) or **Alt** (Windows/Linux) to activate.
+### 2. Add script tags to your layout
+
+```erb
+<%# app/views/layouts/application.html.erb %>
+<head>
+  ...
+  <% if Rails.env.development? %>
+    <script src="https://unpkg.com/react-grab" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/gh/guild-42/rails-grab@main/dist/index.global.js"></script>
+  <% end %>
+</head>
+```
+
+### 3. Restart and activate
+
+Restart your Rails server. Press **Option** (Mac) or **Alt** (Windows/Linux) to activate the overlay.
 
 ## What You Get
 
@@ -48,7 +77,7 @@ Click to copy — the clipboard gets HTML + Rails context:
   in _dropdown.html.erb (at app/views/shared/_dropdown.html.erb)
 ```
 
-Paste this into Claude Code, Cursor, or any AI agent — it knows exactly which file to edit.
+Paste this into Claude Code, Cursor, or any AI coding agent — it knows exactly which file to edit.
 
 ## How Detection Works
 
@@ -66,7 +95,9 @@ Also extracts `data-action`, `data-*-target`, and `data-*-*-value` attributes.
 
 ### ERB Partials & Templates
 
-When `annotate_rendered_view_with_filenames` is enabled, Rails injects HTML comments:
+Requires `config.action_view.annotate_rendered_view_with_filenames = true`.
+
+When enabled, Rails injects HTML comments around every rendered partial and template:
 
 ```html
 <!-- BEGIN app/views/users/_user.html.erb -->
@@ -74,7 +105,7 @@ When `annotate_rendered_view_with_filenames` is enabled, Rails injects HTML comm
 <!-- END app/views/users/_user.html.erb -->
 ```
 
-rails-grab walks backward through sibling and parent nodes to find the nearest `BEGIN` comment.
+rails-grab walks backward through sibling and parent nodes to find the nearest `BEGIN` comment and extracts the file path.
 
 ### Turbo Frames
 
@@ -86,7 +117,7 @@ Detects components via:
 - Debug comments referencing `app/components/` paths
 - `data-component` attributes
 
-## Engine Architecture
+## Rails Engine Architecture
 
 If your app uses Rails Engines with separate layouts, create a shared partial:
 
@@ -94,14 +125,13 @@ If your app uses Rails Engines with separate layouts, create a shared partial:
 <%# app/views/shared/_react_grab.html.erb %>
 <% if Rails.env.development? %>
   <script src="https://unpkg.com/react-grab" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/rails-grab"></script>
+  <script src="https://cdn.jsdelivr.net/gh/guild-42/rails-grab@main/dist/index.global.js"></script>
 <% end %>
 ```
 
 Then render it in each engine's layout:
 
 ```erb
-<%# engines/portal/app/views/layouts/portal/application.html.erb %>
 <head>
   ...
   <%= render "shared/react_grab" %>
@@ -110,24 +140,25 @@ Then render it in each engine's layout:
 
 ## Requirements
 
-- Rails 5+ (tested with Rails 8.1)
-- `config.action_view.annotate_rendered_view_with_filenames = true` for partial detection
-- A browser (Chrome, Firefox, Safari, Edge)
+- **Rails 5+** (tested with Rails 8.1)
+- **`annotate_rendered_view_with_filenames = true`** for partial/template detection
+- **[react-grab](https://github.com/nicholasgriffintn/react-grab)** loaded before rails-grab (included in script tag examples above)
 
 ## API
 
-If you need programmatic access:
+For programmatic access:
 
 ```js
-import { detectStimulus, detectTurboFrame, detectRailsPartial, detectViewComponent, getRailsContext } from "rails-grab";
+import {
+  getRailsContext,
+  detectStimulus,
+  detectTurboFrame,
+  detectRailsPartial,
+  detectViewComponent,
+} from "rails-grab";
 
-// Get all Rails context for an element
 const context = getRailsContext(element);
 // { displayName, primaryFilePath, stackContext, stimulus, turboFrame, partial, viewComponent }
-
-// Or use individual detectors
-const stimulus = detectStimulus(element);
-// { controllers: ["dropdown"], filePaths: ["app/javascript/controllers/dropdown_controller.js"], ... }
 ```
 
 ## License
