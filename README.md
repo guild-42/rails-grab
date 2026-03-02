@@ -1,10 +1,10 @@
 # rails-grab
 
-A [react-grab](https://github.com/nicholasgriffintn/react-grab) plugin for **Rails 8**.
+A [react-grab](https://github.com/aidenybai/react-grab) plugin for **Rails 8**.
 
 Select any UI element in your browser and get Stimulus controllers, Turbo Frames, ERB partials, and ViewComponents — ready to paste into AI coding agents like Claude Code, Cursor, or Copilot.
 
-Built on top of [react-grab](https://github.com/nicholasgriffintn/react-grab)'s plugin system. react-grab handles the browser overlay and element selection. rails-grab extends it with Rails-specific detection.
+Built on top of [react-grab](https://github.com/aidenybai/react-grab)'s plugin system. react-grab handles the browser overlay and element selection. rails-grab extends it with Rails-specific detection.
 
 ## Quick Setup
 
@@ -20,12 +20,12 @@ Enable react-grab for this Rails app:
    and add these script tags inside <head>, before </head>:
 
    <% if Rails.env.development? %>
-     <script src="https://unpkg.com/react-grab" crossorigin="anonymous"></script>
+     <script src="https://unpkg.com/react-grab/dist/index.global.js" crossorigin="anonymous"></script>
      <script src="https://cdn.jsdelivr.net/gh/guild-42/rails-grab@main/dist/index.global.js"></script>
    <% end %>
 ```
 
-That's it. Restart your server, press **Option** (Mac) or **Alt** (Windows/Linux) to activate.
+That's it. Restart your server, hover over any element and press **⌘C** (Mac) or **Ctrl+C** (Windows/Linux) to copy.
 
 ## Manual Setup
 
@@ -45,7 +45,7 @@ config.action_view.annotate_rendered_view_with_filenames = true
 <head>
   ...
   <% if Rails.env.development? %>
-    <script src="https://unpkg.com/react-grab" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/react-grab/dist/index.global.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/gh/guild-42/rails-grab@main/dist/index.global.js"></script>
   <% end %>
 </head>
@@ -53,7 +53,7 @@ config.action_view.annotate_rendered_view_with_filenames = true
 
 ### 3. Restart and activate
 
-Restart your Rails server. Press **Option** (Mac) or **Alt** (Windows/Linux) to activate the overlay.
+Restart your Rails server. Hover over any element and press **⌘C** (Mac) or **Ctrl+C** (Windows/Linux) to copy context.
 
 ## What You Get
 
@@ -124,7 +124,7 @@ If your app uses Rails Engines with separate layouts, create a shared partial:
 ```erb
 <%# app/views/shared/_react_grab.html.erb %>
 <% if Rails.env.development? %>
-  <script src="https://unpkg.com/react-grab" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-grab/dist/index.global.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/gh/guild-42/rails-grab@main/dist/index.global.js"></script>
 <% end %>
 ```
@@ -142,7 +142,7 @@ Then render it in each engine's layout:
 
 - **Rails 8+**
 - **`annotate_rendered_view_with_filenames = true`** for partial/template detection
-- **[react-grab](https://github.com/nicholasgriffintn/react-grab)** loaded before rails-grab (included in script tag examples above)
+- **[react-grab](https://github.com/aidenybai/react-grab)** loaded before rails-grab (included in script tag examples above)
 
 ## API
 
